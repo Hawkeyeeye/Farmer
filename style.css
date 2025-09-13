@@ -1,0 +1,215 @@
+/* Reset/Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body, html {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f4f8;
+  color: #2f3e46;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+/* Container */
+.container {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+/* Header */
+header {
+  background: #2a9d8f;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  font-weight: 700;
+  font-size: 1.5rem;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+/* Layout: sidebar + main */
+.layout {
+  flex-grow: 1;
+  display: flex;
+  overflow: hidden;
+  height: calc(100vh - 64px);
+}
+/* Sidebar */
+nav.sidebar {
+  width: 220px;
+  background: white;
+  box-shadow: 2px 0 6px rgba(0,0,0,0.05);
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+nav.sidebar button {
+  background: none;
+  border: none;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #317773;
+  cursor: pointer;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+nav.sidebar button.active, nav.sidebar button:hover {
+  background: #2a9d8f;
+  color: white;
+  box-shadow: 0 4px 12px rgba(42,157,143,0.4);
+}
+/* Main Content */
+main.main-content {
+  flex-grow: 1;
+  background: #e9f1f3;
+  padding: 2rem;
+  overflow-y: auto;
+  border-radius: 0 12px 12px 0;
+}
+/* Panels */
+section.panel {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  padding: 2rem;
+  margin-bottom: 1.8rem;
+  animation: fadeIn 0.8s ease;
+}
+.hidden {
+  display: none;
+}
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+/* Headings */
+section.panel h2 {
+  color: #264653;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  border-bottom: 3px solid #2a9d8f;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+/* Sensor Chart Containers */
+.sensor-charts {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.chart-container {
+  flex: 1 1 250px;
+  max-width: 350px;
+  background: #f6fff8;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: inset 0 0 12px rgba(42,157,143,0.15);
+  position: relative;
+}
+.chart-container h3 {
+  text-align: center;
+  font-weight: 700;
+  color: #264653;
+  margin-bottom: 0.5rem;
+}
+/* Reports Graphs */
+.report-graphs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-around;
+}
+.report-graph {
+  background: #fefefe;
+  border-radius: 10px;
+  box-shadow: 0 0 12px #ccc;
+  padding: 1rem;
+  max-width: 480px;
+  flex: 1 1 45%;
+}
+.report-graph h3 {
+  margin-bottom: 1rem;
+  text-align: center;
+  color: #264653;
+}
+/* Alert Banner */
+.alert-banner {
+  background: #e76f51;
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 6px;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(231,111,81,0.6);
+}
+.alert-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 900;
+  user-select: none;
+  line-height: 1;
+}
+/* Advice */
+.advice {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2a9d8f;
+  margin-top: 1rem;
+  user-select: none;
+}
+/* Footer */
+footer.footer {
+  background: #264653;
+  color: #cce3e5;
+  text-align: center;
+  padding: 1rem;
+  font-size: 1rem;
+  margin-top: auto;
+  box-shadow: inset 0 8px 10px -6px #2a9d8f;
+}
+/* Responsive */
+@media (max-width: 900px) {
+  main.main-content {
+    padding: 1rem;
+  }
+  .sensor-charts {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  nav.sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 0.5rem;
+  }
+  nav.sidebar button {
+    flex: 1 1 auto;
+    margin-bottom: 0;
+    margin-right: 1rem;
+    font-size: 1rem;
+    padding: 0.5rem 0.7rem;
+    text-align: center;
+  }
+  nav.sidebar button:last-child {
+    margin-right: 0;
+  }
+  .report-graphs {
+    flex-direction: column;
+  }
+  .report-graph {
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+}

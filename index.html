@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Farming Dashboard 🌱</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div>Smart Farming Dashboard 🌱</div>
+      <div id="currentDateTime"></div>
+    </header>
+
+    <!-- Main layout -->
+    <div class="layout">
+      <!-- Sidebar Navigation -->
+      <nav class="sidebar" aria-label="Primary">
+        <button class="nav-btn active" data-target="sensors">Sensors</button>
+        <button class="nav-btn" data-target="irrigation">Irrigation</button>
+        <button class="nav-btn" data-target="fertilizer">Fertilizer</button>
+        <button class="nav-btn" data-target="weather">Weather</button>
+        <button class="nav-btn" data-target="reports">Reports</button>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content">
+
+        <!-- Sensor Data Section -->
+        <section class="panel" id="sensors">
+          <h2>Live Sensor Data</h2>
+          <div class="sensor-charts">
+            <div class="chart-container">
+              <h3>Soil Moisture (%)</h3>
+              <canvas id="soilMoistureChart" aria-label="Soil Moisture Chart" role="img"></canvas>
+            </div>
+            <div class="chart-container">
+              <h3>Temperature (°C)</h3>
+              <canvas id="temperatureChart" aria-label="Temperature Chart" role="img"></canvas>
+            </div>
+            <div class="chart-container">
+              <h3>Humidity (%)</h3>
+              <canvas id="humidityChart" aria-label="Humidity Chart" role="img"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- Irrigation Section -->
+        <section class="panel hidden" id="irrigation">
+          <h2>Smart Irrigation Assistant</h2>
+
+          <div class="alert-banner" id="irrigationAlert">
+            Rain expected soon, irrigation postponed.
+            <span class="alert-close" id="closeIrrigationAlert" title="Dismiss alert">&times;</span>
+          </div>
+
+          <p>Soil moisture = <span id="irrigationSoilMoisture">28</span>%. Rain expected in <span id="rainHours">2</span> hours.</p>
+          <p class="advice" id="irrigationAdvice"></p>
+        </section>
+
+        <!-- Fertilizer Section -->
+        <section class="panel hidden" id="fertilizer">
+          <h2>Fertilizer & Crop Health Advisory</h2>
+          <p class="advice" id="fertilizerAdvice"></p>
+        </section>
+
+        <!-- Weather Section -->
+        <section class="panel hidden" id="weather">
+          <h2>7-day Weather & Climate Forecast</h2>
+          <canvas id="weatherChart" aria-label="7 day weather chart" role="img" style="max-width: 700px; margin: 0 auto;"></canvas>
+        </section>
+
+        <!-- Reports Section -->
+        <section class="panel hidden" id="reports">
+          <h2>Yield & Cost Savings Reports</h2>
+          <div class="report-graphs">
+            <div class="report-graph">
+              <h3>Yield Progress</h3>
+              <canvas id="yieldChart" aria-label="Yield progress chart" role="img"></canvas>
+            </div>
+            <div class="report-graph">
+              <h3>Cost Savings</h3>
+              <canvas id="costSavingsChart" aria-label="Cost savings chart" role="img"></canvas>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      Contact support | FAQ | Sustainability Tips
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
